@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth scroll-pt-20">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Informasi akses kode sumber privat dan komitmen kode etik profesi — Krishna Raditya Ariela." />
+    <title>Kode Sumber Privat | Krishna Raditya Ariela</title>
+    <link rel="icon" href="whaleboy.jpeg" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hitam: '#000000',
+                        hitamKartu: '#080C14',
+                        biruTua: '#0D254C',
+                        biruTuaHover: '#14356B',
+                        biruMuda: '#38BDF8',
+                        biruMudaHover: '#0EA5E9',
+                        putih: '#FFFFFF',
+                        abuTeks: '#CBD5E1'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0D254C;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+    </style>
+</head>
+
+<body class="bg-hitam text-putih font-sans antialiased selection:bg-biruMuda selection:text-hitam overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-hitam border-b-2 border-biruTua">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="index.html#beranda" class="flex items-center gap-2.5 group">
+                    <span class="w-10 h-10 rounded-full overflow-hidden border border-biruMuda/50">
+                        <img src="whaleboy.jpeg" alt="Ishuna" class="w-full h-full object-cover" />
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Navigasi Utama">
+                    <a href="index.html#beranda" class="text-abuTeks hover:text-biruMuda transition-colors">Beranda</a>
+                    <a href="index.html#tentang" class="text-abuTeks hover:text-biruMuda transition-colors">Tentang</a>
+                    <a href="index.html#keahlian" class="text-abuTeks hover:text-biruMuda transition-colors">Keahlian</a>
+                    <a href="index.html#proyek" class="text-abuTeks hover:text-biruMuda transition-colors">Proyek</a>
+                    <a href="index.html#pengalaman" class="text-abuTeks hover:text-biruMuda transition-colors">Pengalaman</a>
+                    <a href="index.html#kontak"
+                        class="px-4 py-2 rounded-lg bg-biruMuda text-hitam font-semibold hover:bg-biruMudaHover transition-colors">
+                        Kontak
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="btn-mobile-menu" type="button"
+                    class="md:hidden inline-flex items-center justify-center p-2 rounded-lg bg-biruTua text-putih border border-biruMuda/50 hover:bg-biruTuaHover focus:outline-none focus:ring-2 focus:ring-biruMuda"
+                    aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu navigasi">
+                    <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-hitamKartu border-t border-biruTua">
+            <nav class="px-4 py-4 flex flex-col gap-2 text-sm font-medium" aria-label="Navigasi Mobile">
+                <a href="index.html#beranda"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Beranda</a>
+                <a href="index.html#tentang"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Tentang</a>
+                <a href="index.html#keahlian"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Keahlian</a>
+                <a href="index.html#proyek"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Proyek</a>
+                <a href="index.html#pengalaman"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Pengalaman</a>
+                <a href="index.html#kontak"
+                    class="mobile-nav-link mt-1 px-3 py-2.5 rounded-lg bg-biruMuda text-hitam font-semibold text-center hover:bg-biruMudaHover transition-colors">
+                    Hubungi Saya
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 flex items-center py-12 sm:py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
+
+            <!-- Kartu Pemberitahuan Utama -->
+            <section class="rounded-2xl bg-hitamKartu border-2 border-biruTua overflow-hidden">
+                <!-- Header Terminal / Status Bar -->
+                <div class="px-5 sm:px-8 py-4 bg-biruTua border-b border-biruMuda/30 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-3 h-3 rounded-full bg-biruMuda"></span>
+                        <span class="font-mono text-xs sm:text-sm font-semibold text-biruMuda uppercase tracking-wider">
+                            Status Repositori: Privat
+                        </span>
+                    </div>
+                    <span class="px-3 py-1 rounded-md bg-hitam text-putih font-mono text-xs border border-biruMuda/40">
+                        ACCESS_RESTRICTED
+                    </span>
+                </div>
+
+                <!-- Isi Pemberitahuan -->
+                <div class="p-6 sm:p-10 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+                        <div class="w-14 h-14 rounded-xl bg-biruTua border-2 border-biruMuda flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 text-biruMuda" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+
+                        <div class="space-y-3">
+                            <span class="inline-block text-xs font-mono uppercase tracking-widest text-biruMuda font-semibold">
+                                Kebijakan Kode Sumber &amp; Etika Profesi
+                            </span>
+                            <h1 class="text-2xl sm:text-4xl font-extrabold text-putih leading-tight">
+                                Source Code Bersifat <span class="text-biruMuda">Privat</span>
+                            </h1>
+                            <p class="text-sm sm:text-base text-abuTeks leading-relaxed">
+                                Terima kasih telah tertarik meninjau proyek ini. Seluruh <span class="text-putih font-semibold">source code</span>
+                                yang digunakan pada proyek terkait bersifat <span class="text-biruMuda font-semibold">privat (tertutup)</span>
+                                dan tidak dipublikasikan secara bebas untuk umum.
+                            </p>
+                            <p class="text-sm sm:text-base text-abuTeks leading-relaxed">
+                                Sebagai praktisi teknologi informasi, <span class="text-putih font-semibold">author sangat menjaga kode etik profesi</span>,
+                                menjaga kerahasiaan data serta logika sistem milik klien maupun instansi mitra, dan menghormati hak kekayaan intelektual
+                                atas setiap karya yang telah dikembangkan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3 Pilar Komitmen -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-biruTua">
+                        <article class="p-4 rounded-xl bg-hitam border border-biruTua space-y-2">
+                            <p class="text-xs font-mono font-bold uppercase text-biruMuda">01 / Kerahasiaan</p>
+                            <h2 class="text-sm font-bold text-putih">Perlindungan Data &amp; Sistem</h2>
+                            <p class="text-xs sm:text-sm text-abuTeks leading-relaxed">
+                                Menjaga arsitektur, alur bisnis, serta konfigurasi internal instansi mitra agar tetap aman dan terlindungi.
+                            </p>
+                        </article>
+
+                        <article class="p-4 rounded-xl bg-hitam border border-biruTua space-y-2">
+                            <p class="text-xs font-mono font-bold uppercase text-biruMuda">02 / Integritas</p>
+                            <h2 class="text-sm font-bold text-putih">Kode Etik Profesi IT</h2>
+                            <p class="text-xs sm:text-sm text-abuTeks leading-relaxed">
+                                Berkomitmen penuh terhadap standar etika profesional dengan tidak menyebarluaskan kode proyek tanpa izin resmi.
+                            </p>
+                        </article>
+
+                        <article class="p-4 rounded-xl bg-hitam border border-biruTua space-y-2">
+                            <p class="text-xs font-mono font-bold uppercase text-biruMuda">03 / Hak Cipta</p>
+                            <h2 class="text-sm font-bold text-putih">Kepemilikan Mitra</h2>
+                            <p class="text-xs sm:text-sm text-abuTeks leading-relaxed">
+                                Kode sumber proyek produksi sepenuhnya merupakan aset dan hak milik perusahaan atau organisasi terkait.
+                            </p>
+                        </article>
+                    </div>
+
+                    <!-- Catatan & Tombol Aksi -->
+                    <div class="p-4 sm:p-5 rounded-xl bg-biruTua border border-biruMuda/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-xs sm:text-sm text-putih leading-relaxed">
+                            Ingin melihat penjelasan arsitektur, alur kerja, atau demonstrasi teknis secara langsung untuk keperluan rekrutmen maupun kolaborasi?
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 shrink-0">
+                            <a href="index.html#proyek"
+                                class="px-4 py-2.5 rounded-lg bg-hitam text-putih border border-biruMuda/50 font-semibold text-xs sm:text-sm hover:bg-biruTuaHover transition-colors">
+                                &larr; Kembali ke Portofolio
+                            </a>
+                            <a href="index.html#kontak"
+                                class="px-5 py-2.5 rounded-lg bg-biruMuda text-hitam font-bold text-xs sm:text-sm hover:bg-biruMudaHover transition-colors">
+                                Hubungi Author
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-hitamKartu border-t-2 border-biruTua py-8">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-abuTeks">
+            <p>&copy; <span id="current-year"></span> <span class="text-putih font-semibold">Krishna Raditya Ariela</span></p>
+            <a href="index.html"
+                class="px-4 py-2 rounded-lg bg-biruTua text-biruMuda font-semibold hover:bg-biruMuda hover:text-hitam transition-colors">
+                Halaman Utama &rarr;
+            </a>
+        </div>
+    </footer>
+
+    <!-- Script Prosedural Ringan -->
+    <script>
+        function aturTahunFooter() {
+            const tahunEl = document.getElementById('current-year');
+            if (tahunEl) {
+                tahunEl.textContent = String(new Date().getFullYear());
+            }
+        }
+
+        function inisialisasiMenuMobile() {
+            const tombolMenu = document.getElementById('btn-mobile-menu');
+            const panelMenu = document.getElementById('mobile-menu');
+            const ikonBuka = document.getElementById('icon-menu-open');
+            const ikonTutup = document.getElementById('icon-menu-close');
+            const tautanMobile = document.querySelectorAll('.mobile-nav-link');
+
+            if (!tombolMenu || !panelMenu) return;
+
+            function aturStatusMenu(terbuka) {
+                if (terbuka) {
+                    panelMenu.classList.remove('hidden');
+                    ikonBuka.classList.add('hidden');
+                    ikonTutup.classList.remove('hidden');
+                    tombolMenu.setAttribute('aria-expanded', 'true');
+                } else {
+                    panelMenu.classList.add('hidden');
+                    ikonBuka.classList.remove('hidden');
+                    ikonTutup.classList.add('hidden');
+                    tombolMenu.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            tombolMenu.addEventListener('click', function () {
+                const sedangTerbuka = !panelMenu.classList.contains('hidden');
+                aturStatusMenu(!sedangTerbuka);
+            });
+
+            for (let i = 0; i < tautanMobile.length; i++) {
+                tautanMobile[i].addEventListener('click', function () {
+                    aturStatusMenu(false);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            aturTahunFooter();
+            inisialisasiMenuMobile();
+        });
+    </script>
+</body>
+
+</html>

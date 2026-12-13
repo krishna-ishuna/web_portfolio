@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth scroll-pt-20">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Portofolio statis profesional menggunakan HTML, JavaScript prosedural, dan Tailwind CSS." />
+    <title>Krishna Raditya Ariela</title>
+    <link rel="icon" href="whaleboy.jpeg">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hitam: '#000000',
+                        hitamKartu: '#080C14',
+                        biruTua: '#0D254C',
+                        biruTuaHover: '#14356B',
+                        biruMuda: '#38BDF8',
+                        biruMudaHover: '#0EA5E9',
+                        putih: '#FFFFFF',
+                        abuTeks: '#CBD5E1'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts (opsional, fallback ke system-ui jika offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0D254C;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+    </style>
+</head>
+
+<body class="bg-hitam text-putih font-sans antialiased selection:bg-biruMuda selection:text-hitam overflow-x-hidden">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-hitam border-b-2 border-biruTua">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <span class="w-10 h-10 rounded-full overflow-hidden">
+                        <img src="whaleboy.jpeg" alt="Ishuna">
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Navigasi Utama">
+                    <a href="#beranda" class="nav-link text-abuTeks hover:text-biruMuda transition-colors">Beranda</a>
+                    <a href="#tentang" class="nav-link text-abuTeks hover:text-biruMuda transition-colors">Tentang</a>
+                    <a href="#keahlian" class="nav-link text-abuTeks hover:text-biruMuda transition-colors">Keahlian</a>
+                    <a href="#proyek" class="nav-link text-abuTeks hover:text-biruMuda transition-colors">Proyek</a>
+                    <a href="#pengalaman"
+                        class="nav-link text-abuTeks hover:text-biruMuda transition-colors">Pengalaman</a>
+                    <a href="#kontak"
+                        class="px-4 py-2 rounded-lg bg-biruMuda text-hitam font-semibold hover:bg-biruMudaHover transition-colors">
+                        Kontak
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="btn-mobile-menu" type="button"
+                    class="md:hidden inline-flex items-center justify-center p-2 rounded-lg bg-biruTua text-putih border border-biruMuda/50 hover:bg-biruTuaHover focus:outline-none focus:ring-2 focus:ring-biruMuda"
+                    aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu navigasi">
+                    <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-hitamKartu border-t border-biruTua">
+            <nav class="px-4 py-4 flex flex-col gap-2 text-sm font-medium" aria-label="Navigasi Mobile">
+                <a href="#beranda"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Beranda</a>
+                <a href="#tentang"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Tentang</a>
+                <a href="#keahlian"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Keahlian</a>
+                <a href="#proyek"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Proyek</a>
+                <a href="#pengalaman"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-putih hover:bg-biruTua hover:text-biruMuda transition-colors">Pengalaman</a>
+                <a href="#kontak"
+                    class="mobile-nav-link mt-1 px-3 py-2.5 rounded-lg bg-biruMuda text-hitam font-semibold text-center hover:bg-biruMudaHover transition-colors">
+                    Hubungi Saya
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="beranda" class="relative overflow-hidden py-16 sm:py-24 border-b border-biruTua">
+            <!-- GIF Latar Belakang -->
+            <img src="background.gif" alt="" aria-hidden="true"
+                class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none" />
+
+            <!-- Overlay Gelap agar Teks Kontras -->
+            <div class="absolute inset-0 bg-hitam/70 -z-10" aria-hidden="true"></div>
+
+            <!-- Konten Utama -->
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-biruTua border border-biruMuda text-biruMuda text-xs sm:text-sm font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-biruMuda"></span>
+                            Terbuka untuk Peluang Kerjasama
+                        </div>
+
+                        <h1
+                            class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-putih leading-tight">
+                            Halo, saya <span class="text-biruMuda">Krishna Raditya Ariela</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-abuTeks max-w-2xl leading-relaxed">
+                            Software Engineer | System Analyst | IT Support
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#proyek"
+                                class="px-6 py-3 rounded-lg bg-biruMuda text-hitam font-bold text-sm sm:text-base hover:bg-biruMudaHover transition-colors">
+                                Lihat Proyek Saya
+                            </a>
+                            <a href="#kontak"
+                                class="px-6 py-3 rounded-lg bg-biruTua text-putih border border-biruMuda font-semibold text-sm sm:text-base hover:bg-biruTuaHover transition-colors">
+                                Hubungi Saya
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TENTANG SAYA ==================== -->
+        <section id="tentang" class="py-16 sm:py-20 border-b border-biruTua">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-mono uppercase tracking-widest text-biruMuda font-semibold">01 /
+                            Tentang Saya</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-putih mt-2">
+                            Information Technology Generalist
+                        </h2>
+                        <div class="w-16 h-1 bg-biruMuda mt-4"></div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-5 text-abuTeks leading-relaxed">
+                        <p>
+                            Saya adalah seorang IT Generalist yang memiliki kemampuan dalam <span
+                                class="text-biruMuda">Pengembangan Perangkat
+                                Lunak</span>, <span class="text-biruMuda">Analisis Sistem</span>, dan <span
+                                class="text-biruMuda">Dukungan IT</span>.
+                        </p>
+
+                        <!-- Info Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+                            <div class="p-4 rounded-xl bg-hitamKartu border border-biruTua">
+                                <p class="text-xs text-biruMuda font-bold uppercase">Software Engineer</p>
+                                <p class="text-putih text-sm">Pemrograman berbasis web/mobile dengan metodologi SDLC
+                                    (Software Development Life Cycle) serta paradigma OOP (Object Oriented Programming)
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-hitamKartu border border-biruTua">
+                                <p class="text-xs text-biruMuda font-bold uppercase">System Analyst</p>
+                                <p class="text-putih text-sm"> Analisis sistem berorientasi bisnis dengan pemahaman
+                                    kebutuhan user serta pengujian sistem berdasarkan prinsip usability
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-hitamKartu border border-biruTua">
+                                <p class="text-xs text-biruMuda font-bold uppercase">IT Support</p>
+                                <p class="text-putih text-sm"> Pemecahan masalah teknis, instalasi Software & Hardware,
+                                    pemeliharaan sistem, konfigurasi jaringan, serta bentuk dukungan teknis
+                                    lainnya
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-hitamKartu border border-biruTua">
+                                <p class="text-xs text-biruMuda font-bold uppercase">Softskills</p>
+                                <p class="text-putih text-sm"> Komunikasi Efektif, Kerjasama Tim, Manajemen Waktu,
+                                    Adaptasi Lingkungan, Pemecahan Masalah, Kecerdasan Emosional, Pemahaman Kode Etik
+                                    Profesi
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KEAHLIAN ==================== -->
+        <section id="keahlian" class="py-16 sm:py-20 border-b border-biruTua">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-biruMuda font-semibold">02 /
+                            Keahlian</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-putih mt-2">
+                            Tech Stack & Method
+                        </h2>
+                        <div class="w-16 h-1 bg-biruMuda mt-4"></div>
+                    </div>
+                </div>
+
+                <!-- Dirender oleh JavaScript Prosedural -->
+                <div id="skills-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PROYEK PILIHAN ==================== -->
+        <section id="proyek" class="py-16 sm:py-20 border-b border-biruTua">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-biruMuda font-semibold">03 /
+                            Dokumentasi</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-putih mt-2">
+                            Portofolio
+                        </h2>
+                        <div class="w-16 h-1 bg-biruMuda mt-4"></div>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div id="project-filters" class="flex flex-wrap gap-2" role="group"
+                        aria-label="Filter kategori proyek">
+                        <button type="button" data-filter="Semua"
+                            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-biruMuda text-hitam transition-colors">
+                            Semua
+                        </button>
+                        <button type="button" data-filter="Web App"
+                            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-biruTua text-putih hover:bg-biruTuaHover transition-colors">
+                            Web App
+                        </button>
+                        <button type="button" data-filter="Landing Page"
+                            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-biruTua text-putih hover:bg-biruTuaHover transition-colors">
+                            Landing Page
+                        </button>
+                        <button type="button" data-filter="UI/UX"
+                            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-biruTua text-putih hover:bg-biruTuaHover transition-colors">
+                            UI/UX
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Proyek (Dirender Prosedural oleh JS) -->
+                <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PENGALAMAN ==================== -->
+        <section id="pengalaman" class="py-16 sm:py-20 border-b border-biruTua">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="text-xs font-mono uppercase tracking-widest text-biruMuda font-semibold">04 /
+                        Perjalanan Karier</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-putih mt-2">
+                        Pengalaman &amp; Pendidikan
+                    </h2>
+                </div>
+
+                <!-- Timeline Dirender oleh JS -->
+                <div id="experience-container" class="space-y-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== KONTAK ==================== -->
+        <section id="kontak" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Info Kontak -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-biruMuda font-semibold">05 /
+                                Kontak</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-putih mt-2">
+                                Mari Berdiskusi Tentang Proyek dan Kebutuhan Anda
+                            </h2>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div
+                                class="p-4 rounded-xl bg-hitamKartu border border-biruTua flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <p class="text-xs text-biruMuda font-semibold uppercase">Email Langsung</p>
+                                    <p id="email-text" class="text-putih font-medium truncate">
+                                        krishnaradityaariela@gmail.com</p>
+                                </div>
+                                <button id="btn-copy-email" type="button"
+                                    class="shrink-0 px-3.5 py-2 rounded-lg bg-biruTua text-putih text-xs font-semibold border border-biruMuda/50 hover:bg-biruMuda hover:text-hitam transition-colors">
+                                    Salin
+                                </button>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-hitamKartu border border-biruTua">
+                                <p class="text-xs text-biruMuda font-semibold uppercase mb-2">Tautan Sosial</p>
+                                <div class="flex flex-wrap gap-3 text-sm font-semibold">
+                                    <a href="https://github.com/krishna-ishuna" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="px-3.5 py-1.5 rounded-lg bg-biruTua text-putih hover:bg-biruMuda hover:text-hitam transition-colors">
+                                        GitHub
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/krishna-raditya-ariela-31a420421/"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="px-3.5 py-1.5 rounded-lg bg-biruTua text-putih hover:bg-biruMuda hover:text-hitam transition-colors">
+                                        LinkedIn
+                                    </a>
+                                    <a href="https://instagram.com/ishuna_24?cnvx=N2wycWhuaTQ5N293" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="px-3.5 py-1.5 rounded-lg bg-biruTua text-putih hover:bg-biruMuda hover:text-hitam transition-colors">
+                                        Instagram
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Kontak -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form"
+                            class="p-6 sm:p-8 rounded-2xl bg-hitamKartu border-2 border-biruTua space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="input-name" class="block text-sm font-semibold text-putih mb-2">Nama
+                                        Lengkap</label>
+                                    <input id="input-name" name="name" type="text" required
+                                        placeholder="Masukkan nama Anda"
+                                        class="w-full px-4 py-3 rounded-lg bg-hitam border border-biruTua text-putih placeholder-abuTeks/50 focus:outline-none focus:border-biruMuda" />
+                                </div>
+                                <div>
+                                    <label for="input-email" class="block text-sm font-semibold text-putih mb-2">Alamat
+                                        Email</label>
+                                    <input id="input-email" name="email" type="email" required
+                                        placeholder="nama@contoh.com"
+                                        class="w-full px-4 py-3 rounded-lg bg-hitam border border-biruTua text-putih placeholder-abuTeks/50 focus:outline-none focus:border-biruMuda" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="input-subject"
+                                    class="block text-sm font-semibold text-putih mb-2">Subjek</label>
+                                <input id="input-subject" name="subject" type="text" required
+                                    placeholder="Contoh: Pembuatan Landing Page Perusahaan"
+                                    class="w-full px-4 py-3 rounded-lg bg-hitam border border-biruTua text-putih placeholder-abuTeks/50 focus:outline-none focus:border-biruMuda" />
+                            </div>
+
+                            <div>
+                                <label for="input-message"
+                                    class="block text-sm font-semibold text-putih mb-2">Pesan</label>
+                                <textarea id="input-message" name="message" rows="4" required
+                                    placeholder="Ceritakan singkat kebutuhan proyek Anda..."
+                                    class="w-full px-4 py-3 rounded-lg bg-hitam border border-biruTua text-putih placeholder-abuTeks/50 focus:outline-none focus:border-biruMuda resize-y"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <button type="submit"
+                                    class="px-6 py-3 rounded-lg bg-biruMuda text-hitam font-bold hover:bg-biruMudaHover transition-colors">
+                                    Kirim Pesan
+                                </button>
+                                <p id="form-status" class="text-sm font-medium hidden" role="status"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-hitamKartu border-t-2 border-biruTua py-8">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-abuTeks">
+            <p>&copy; <span id="current-year"></span> <span class="text-putih font-semibold">Krishna Raditya
+                    Ariela</span></p>
+            <a href="#beranda"
+                class="px-4 py-2 rounded-lg bg-biruTua text-biruMuda font-semibold hover:bg-biruMuda hover:text-hitam transition-colors">
+                Kembali ke Atas &uarr;
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL PROYEK ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-hitam/90" role="dialog"
+        aria-modal="true" aria-labelledby="modal-title">
+        <div class="w-full max-w-xl rounded-2xl bg-hitamKartu border-2 border-biruMuda overflow-hidden">
+            <div class="px-6 py-4 bg-biruTua flex items-center justify-between border-b border-biruMuda/40">
+                <span id="modal-category"
+                    class="px-3 py-1 rounded-md bg-hitam text-biruMuda text-xs font-semibold">Kategori</span>
+                <button id="btn-close-modal" type="button"
+                    class="p-1.5 rounded-lg bg-hitam text-putih hover:bg-biruMuda hover:text-hitam transition-colors"
+                    aria-label="Tutup detail proyek">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-putih">Judul Proyek</h3>
+                <p id="modal-description" class="text-sm sm:text-base text-abuTeks leading-relaxed"></p>
+
+                <div>
+                    <p class="text-xs font-semibold uppercase text-biruMuda mb-2">Teknologi yang Digunakan</p>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="pt-4 border-t border-biruTua flex flex-wrap gap-3">
+                    <a id="modal-demo-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="px-5 py-2.5 rounded-lg bg-biruMuda text-hitam font-bold text-sm hover:bg-biruMudaHover transition-colors">
+                        Lihat Demo
+                    </a>
+                    <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="px-5 py-2.5 rounded-lg bg-biruTua text-putih font-semibold text-sm border border-biruMuda/50 hover:bg-biruTuaHover transition-colors">
+                        Kode Sumber
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOMBOL WHATSAPP MELAYANG ==================== -->
+    <a href="https://wa.me/62895630197966?text=Halo%20Krishna%2C%20saya%20ingin%20berdiskusi%20terkait%20proyek."
+        target="_blank" rel="noopener noreferrer" aria-label="Chat via WhatsApp"
+        class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-biruMuda text-hitam font-bold text-sm border-2 border-hitam shadow-lg hover:bg-biruMudaHover transition-colors">
+        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+                d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.5-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+        </svg>
+        <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+
+    <!-- EmailJS SDK & Script Prosedural -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
